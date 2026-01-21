@@ -18,12 +18,16 @@ use RedJasmine\FilamentAdmin\Resources\Admin\Pages\EditAdmin;
 use RedJasmine\FilamentAdmin\Resources\Admin\Pages\ListAdmins;
 use RedJasmine\FilamentSupport\Clusters\SystemSetting;
 use RedJasmine\FilamentSupport\Helpers\ResourcePageHelper;
-use RedJasmine\FilamentUser\Clusters\Users\Resources\UserResource;
+use RedJasmine\FilamentUserCore\Resources\BaseUserResource;
 
-class AdminResource extends UserResource
+class AdminResource extends BaseUserResource
 {
 
     public static string $service = AdminApplicationService::class;
+
+    public static string $createCommand = \RedJasmine\UserCore\Domain\Data\UserData::class;
+
+    public static string $updateCommand = \RedJasmine\UserCore\Application\Services\Commands\SetBaseInfo\UserSetBaseInfoCommand::class;
 
     public static $translationNamespace = 'red-jasmine-admin::admin';
 

@@ -20,9 +20,9 @@
         }
     ],
     "require": {
-        "red-jasmine/filament-support": "^1.0",
         "red-jasmine/admin": "^1.0",
-        "red-jasmine/filament-permission": "^1.0"
+        "red-jasmine/filament-permission": "^1.0",
+        "red-jasmine/filament-user-core": "^1.0"
     },
     "require-dev": {
 

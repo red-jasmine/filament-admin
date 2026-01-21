@@ -4,6 +4,7 @@ namespace RedJasmine\FilamentAdmin\Resources\AdminGroup;
 
 use BackedEnum;
 use Filament\Forms\Components\Select;
+use Filament\Resources\Resource;
 use Filament\Schemas\Components\Flex;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Model;
@@ -14,14 +15,14 @@ use RedJasmine\FilamentAdmin\Resources\AdminGroup\Pages\EditAdminGroup;
 use RedJasmine\FilamentAdmin\Resources\AdminGroup\Pages\ListAdminGroups;
 use RedJasmine\FilamentSupport\Clusters\SystemSetting;
 use RedJasmine\FilamentSupport\Helpers\ResourcePageHelper;
-use RedJasmine\FilamentUser\Clusters\Users\Resources\UserGroupResource;
+use RedJasmine\FilamentSupport\Resources\BaseCategoryResource;
 
-class AdminGroupResource extends UserGroupResource
+class AdminGroupResource extends Resource
 {
 
 
     use ResourcePageHelper;
-
+    use BaseCategoryResource;
     public static string $service = AdminGroupApplicationService::class;
 
     protected static ?string $model = AdminGroup::class;
