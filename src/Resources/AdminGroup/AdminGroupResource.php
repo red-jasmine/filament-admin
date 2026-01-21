@@ -32,31 +32,14 @@ class AdminGroupResource extends Resource
 
     protected static ?string $cluster = SystemSetting::class;
 
+    protected static ?int $navigationSort  = 2;
     public static function getNavigationGroup() : ?string
     {
         return __('red-jasmine-admin::admin.labels.title');
     }
-
-    public static function categoryForm(Schema $schema) : Schema
+    public static function getModelLabel() : string
     {
-        $role   = Select::make('roles')
-                        ->label(__('red-jasmine-admin::admin.fields.roles'))
-                        ->relationship('roles', 'name')
-                        ->saveRelationshipsUsing(function (Model $record, $state) {
-                            $record->roles()->syncWithPivotValues($state,
-                                [config('permission.column_names.team_foreign_key') => getPermissionsTeamId() ?? 0]);
-                        })
-                        ->multiple()
-                        ->preload()
-                        ->searchable();
-        $schema = parent::categoryForm($schema);
-        /**
-         * @var Flex $flex
-         */
-        $flex = $schema->getComponents()[0];
-        $flex->schema([...$flex->getChildComponents(), $role]);
-
-        return $schema;
+        return __('red-jasmine-admin::admin-group.labels.title');
     }
 
 

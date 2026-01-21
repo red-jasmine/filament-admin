@@ -2,8 +2,10 @@
 
 namespace RedJasmine\FilamentAdmin;
 
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
+use RedJasmine\FilamentSupport\FilamentSupportPlugin;
 
 class FilamentAdminPlugin implements Plugin
 {
@@ -14,7 +16,11 @@ class FilamentAdminPlugin implements Plugin
 
     public function register(Panel $panel) : void
     {
-      //  $panel->discoverClusters(in: __DIR__.'/Clusters/', for: 'RedJasmine\\FilamentAdmin\\Clusters');
+        $panel->plugins([
+            FilamentSupportPlugin::make(),
+            FilamentShieldPlugin::make(),
+        ]);
+        //  $panel->discoverClusters(in: __DIR__.'/Clusters/', for: 'RedJasmine\\FilamentAdmin\\Clusters');
 
         $panel->discoverResources(in: __DIR__.'/Resources/', for: 'RedJasmine\\FilamentAdmin\\Resources');
     }
