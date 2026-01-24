@@ -11,7 +11,6 @@ use RedJasmine\Admin\Domain\Models\Admin;
 use RedJasmine\Admin\Domain\Models\Enums\AdminGenderEnum;
 use RedJasmine\Admin\Domain\Models\Enums\AdminStatusEnum;
 use RedJasmine\Admin\Domain\Models\Enums\AdminTypeEnum;
-
 use RedJasmine\FilamentAdmin\Clusters\Admin\Resources\AdminResource\RelationManagers;
 use RedJasmine\FilamentAdmin\Resources\Admin\Pages\CreateAdmin;
 use RedJasmine\FilamentAdmin\Resources\Admin\Pages\EditAdmin;
@@ -19,15 +18,17 @@ use RedJasmine\FilamentAdmin\Resources\Admin\Pages\ListAdmins;
 use RedJasmine\FilamentSupport\Clusters\SystemSetting;
 use RedJasmine\FilamentSupport\Helpers\ResourcePageHelper;
 use RedJasmine\FilamentUserCore\Resources\BaseUserResource;
+use RedJasmine\UserCore\Application\Services\Commands\SetBaseInfo\UserSetBaseInfoCommand;
+use RedJasmine\UserCore\Domain\Data\UserData;
 
 class AdminResource extends BaseUserResource
 {
 
     public static string $service = AdminApplicationService::class;
 
-    public static string $createCommand = \RedJasmine\UserCore\Domain\Data\UserData::class;
+    public static string $createCommand = UserData::class;
 
-    public static string $updateCommand = \RedJasmine\UserCore\Application\Services\Commands\SetBaseInfo\UserSetBaseInfoCommand::class;
+    public static string $updateCommand = UserSetBaseInfoCommand::class;
 
     public static $translationNamespace = 'red-jasmine-admin::admin';
 
@@ -37,8 +38,9 @@ class AdminResource extends BaseUserResource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-user-circle';
 
-    protected static ?string $cluster = SystemSetting::class;
-    protected static ?int $navigationSort  = 1;
+    protected static ?string $cluster        = SystemSetting::class;
+    protected static ?int    $navigationSort = 1;
+
     public static function getNavigationGroup() : ?string
     {
         return __('red-jasmine-admin::admin.labels.title');

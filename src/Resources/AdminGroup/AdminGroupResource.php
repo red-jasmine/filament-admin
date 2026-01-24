@@ -3,11 +3,7 @@
 namespace RedJasmine\FilamentAdmin\Resources\AdminGroup;
 
 use BackedEnum;
-use Filament\Forms\Components\Select;
 use Filament\Resources\Resource;
-use Filament\Schemas\Components\Flex;
-use Filament\Schemas\Schema;
-use Illuminate\Database\Eloquent\Model;
 use RedJasmine\Admin\Application\Services\AdminGroupApplicationService;
 use RedJasmine\Admin\Domain\Models\AdminGroup;
 use RedJasmine\FilamentAdmin\Resources\AdminGroup\Pages\CreateAdminGroup;
@@ -23,6 +19,7 @@ class AdminGroupResource extends Resource
 
     use ResourcePageHelper;
     use BaseCategoryResource;
+
     public static string $service = AdminGroupApplicationService::class;
 
     protected static ?string $model = AdminGroup::class;
@@ -32,11 +29,13 @@ class AdminGroupResource extends Resource
 
     protected static ?string $cluster = SystemSetting::class;
 
-    protected static ?int $navigationSort  = 2;
+    protected static ?int $navigationSort = 2;
+
     public static function getNavigationGroup() : ?string
     {
         return __('red-jasmine-admin::admin.labels.title');
     }
+
     public static function getModelLabel() : string
     {
         return __('red-jasmine-admin::admin-group.labels.title');
